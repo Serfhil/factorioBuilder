@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Конструктор чертежей · Блок рецепта</title>
+<link rel="stylesheet" href="visualizer.css">
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 18V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v2M3 18l2.6-7H22l-2.6 7.4A2 2 0 0 1 17.5 20H5a2 2 0 0 1-2-2Z"/></symbol>
+  <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="i-tune" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4M12 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM17 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7Zm0 20V12l9-5M3 7l9 5m-4.5-7.5 9 5"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path d="M10 8h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Zm6-3a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></symbol>
+  <symbol id="i-compare" viewBox="0 0 24 24"><path d="M4 7h16l-4-4M20 17H4l4 4"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 24 24"><path d="M9 3H4a1 1 0 0 0-1 1v5m12-6h5a1 1 0 0 1 1 1v5M3 15v5a1 1 0 0 0 1 1h5m12-6v5a1 1 0 0 1-1 1h-5M9 9h6v6H9z"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-ccw" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></symbol>
+  <symbol id="i-cw" viewBox="0 0 24 24"><path d="M21 4v6h-6m6 0a9 9 0 1 0-1 7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h17M6 16v-5m6 5V4m6 12V8"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12Q12-4 22 12 12 28 2 12Zm13 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></symbol>
+  <symbol id="i-sort" viewBox="0 0 24 24"><path d="M3 5h10M3 11h7M3 17h4M18 4v16m-4-4 4 4 4-4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"/></symbol>
+  <symbol id="i-branches" viewBox="0 0 24 24"><path d="M4 9h5v6H4zM15 3h6v6h-6zM15 15h6v6h-6zM9 12h3m3-6h-3v12h3"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><path d="M19 9a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM8 15l-2 7 6-3 6 3-2-7m-7-6 2 2 4-4"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM12 11v5m0-9v.5"/></symbol>
+  <symbol id="i-mouse" viewBox="0 0 24 24"><path d="M5 9a7 7 0 0 1 14 0v6a7 7 0 0 1-14 0Zm7-3v4"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 4v6h6m-6 0a8.5 8.5 0 1 1 1 7"/></symbol>
+</svg>
+<header>
+  <h1>
+    <svg class="brand" viewBox="0 0 36 36" aria-hidden="true">
+      <path fill="#ffb454" d="M18 1 33 9.5 18 18 3 9.5Z"/>
+      <path fill="#e88133" d="m3 12 14 8v6L8 21v3l9 5v6L3 27Z"/>
+      <path fill="#ff9f40" d="m33 12-14 8v15l14-8v-6l-9 5v-3l9-5Z"/>
+    </svg>
+    SE Planner <span id="engineName">Чертежная 1</span>
+  </h1>
+  <label class="file planFile"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>План производства<input id="file" type="file" accept=".json,application/json"></label>
+  <div class="projectActions">
+    <button type="button" id="importProject" title="Импорт проекта" aria-label="Импорт проекта"><svg class="icon" aria-hidden="true"><use href="#i-import"/></svg><span>Импорт проекта</span></button>
+    <button type="button" id="exportProject" title="Экспорт проекта" aria-label="Экспорт проекта" disabled><svg class="icon" aria-hidden="true"><use href="#i-export"/></svg><span>Экспорт проекта</span></button>
+    <input id="projectFile" type="file" accept=".json,application/json" hidden>
+  </div>
+  <button type="button" id="rulesButton" aria-haspopup="dialog" aria-controls="rulesDialog" title="Настройки" aria-label="Настройки"><svg class="icon" aria-hidden="true"><use href="#i-tune"/></svg><span>Настройки</span></button>
+</header>
+<dialog id="rulesDialog" aria-labelledby="rulesTitle">
+<form id="rulesForm" novalidate>
+  <div class="settingsHead">
+    <h2 id="rulesTitle"><svg class="icon" aria-hidden="true"><use href="#i-tune"/></svg>Настройки</h2><span id="settingsEngine"></span>
+    <button type="button" id="rulesClose" aria-label="Закрыть без изменений"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="settingsBody">
+    <nav id="settingsNav" aria-label="Разделы настроек">
+      <button type="button" aria-controls="profilePanel"><svg class="icon" aria-hidden="true"><use href="#i-tune"/></svg>Профиль</button>
+      <button type="button" aria-controls="scenarioPanel"><svg class="icon" aria-hidden="true"><use href="#i-branches"/></svg>Сценарии</button>
+      <button type="button" aria-controls="searchPanel"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>Поиск</button>
+      <button type="button" aria-controls="priorityPanel"><svg class="icon" aria-hidden="true"><use href="#i-sort"/></svg>Приоритеты</button>
+      <button type="button" aria-controls="widgetPanel"><svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg>Виджеты</button>
+      <button type="button" aria-controls="displayPanel"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>Отображение</button>
+    </nav>
+    <div id="settingsContent">
+      <div id="profilePanel">
+        <h3>Профиль и оборудование</h3>
+        <p>Профиль определяет правила сборки. Рецепты, машины и потоки заданы в плане.</p>
+        <label class="settingRow">Набор модов <select id="rulesProfile"></select></label>
+        <fieldset id="modRules"><legend>Ограничения профиля</legend>
+          <label><input type="checkbox" id="allowSpace"> Космические поверхности</label>
+          <label><input type="checkbox" id="allowMultiple"> Несколько маяков по запросу плана</label>
+        </fieldset>
+        <p>Чтобы изменить ограничения, выберите «Другой набор модов».</p>
+        <label class="settingRow">Грузоподъёмность манипуляторов <select id="inserterResearch" title="Уровень исследования грузоподъёмности"><option value="">Авто</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option></select></label>
+
+        <p>Укажите уровень исследования в игре. Он влияет на количество рук и скорость переноса. «Авто» использует оценку построителя.</p>
+      </div>
+      <div id="scenarioPanel" hidden>
+        <h3>Доступные сценарии</h3>
+        <p>Отметьте способы, которые можно использовать при сборке. Базовые способы и физические проверки обязательны.</p>
+        <div id="ruleGroups"></div>
+        <button type="button" id="rulesReset"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>Включить все сценарии</button>
+      </div>
+      <div id="searchPanel" hidden>
+        <h3>Поиск раскладки фабрики</h3>
+        <p>Автоматический выбор учитывает потоки и размеры блоков. Ручной выбор ограничит перебор на указанном этапе.</p>
+        <div id="scenarioFields"></div>
+        <fieldset><legend>Глубина поиска</legend>
+          <label class="settingRow">Ветвей на этап <input id="scenarioLimit" type="number" min="1" max="64" required aria-describedby="branchHelp"></label>
+          <p id="branchHelp">Сколько раскладок передавать на следующий этап. Больше ветвей увеличивают время поиска.</p>
+          <label class="settingRow">Вариантов на способ <input id="scenarioVariants" type="number" min="1" max="16" required aria-describedby="variantHelp"></label>
+          <p id="variantHelp">Сколько вариантов каждого способа проверять. Увеличьте число, если не удалось собрать фабрику.</p>
+        </fieldset>
+        <button type="button" id="searchReset"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>Вернуть автоматический поиск</button>
+        <button type="button" id="recalculate">Пересчитать</button>
+      </div>
+      <div id="priorityPanel" hidden>
+        <h3>Порядок выбора раскладки</h3>
+        <p>Построитель ищет минимум по первому критерию. При равенстве сравнивает по следующему. Стрелки меняют порядок поиска и выбора.</p>
+        <ol id="priorityList" aria-label="Критерии по убыванию важности"></ol>
+        <button type="button" id="priorityReset"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>Вернуть исходный порядок</button>
+        <p>Приоритеты действуют и на промежуточных этапах, когда показатель уже известен. Лимит площади и проверки работоспособности сохраняются.</p>
+      </div>
+      <div id="widgetPanel" hidden>
+        <h3>Виджеты сборки</h3>
+        <p>Встроенные конструкции доступны сразу. Чтобы добавить свои, выберите папку с файлами .txt. После применения новый набор заменит предыдущий.</p>
+        <label class="file"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>Папка виджетов<input id="widgetFolder" type="file" webkitdirectory multiple></label>
+        <p id="widgetStatus" role="status"></p>
+      </div>
+      <div id="displayPanel" hidden>
+        <h3>Отображение схемы</h3>
+        <label><input type="checkbox" id="zones"> Зоны маяков и ЛЭП</label>
+        <p>Показывать области действия маяков и опор, коридоры и провода. Изменение не запускает новый поиск.</p>
+      </div>
+    </div>
+  </div>
+  <div id="rulesError" role="alert"></div>
+  <div class="ruleActions">
+    <span id="settingsEffect" role="status"></span>
+    <button type="button" id="rulesCancel">Отмена</button>
+    <button class="primary" id="rulesApply" type="submit">Применить</button>
+  </div>
+</form></dialog>
+<dialog id="compareDialog" aria-labelledby="comparisonTitle">
+  <div class="compare-head">
+    <h2 id="comparisonTitle"><svg class="icon" aria-hidden="true"><use href="#i-compare"/></svg>Сравнение чертежей</h2>
+    <button id="closeComparison" type="button" aria-label="Закрыть сравнение"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <form id="comparisonForm">
+    <p id="comparisonView"></p>
+    <div class="compare-line">
+      <label for="builderString">Строка текущего блока</label>
+      <button id="copyBuilder" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Скопировать</button>
+    </div>
+    <textarea id="builderString" readonly spellcheck="false" rows="4"></textarea>
+    <label for="userString">Мой вариант</label>
+    <textarea id="userString" required spellcheck="false" rows="5" placeholder="Вставьте строку одного чертежа из Factorio"></textarea>
+    <p id="comparisonHint">Проект и расшифровки обеих строк сохранятся вместе.</p>
+    <div class="compare-foot">
+      <output id="comparisonStatus" role="status"></output>
+      <button id="saveComparison" type="submit" disabled>Сохранить сравнение</button>
+    </div>
+  </form>
+</dialog>
+<div class="notices"><span id="engineStatus" role="status"></span><span id="projectStatus" role="status"></span></div>
+<section>
+<aside>
+  <button id="overview" aria-pressed="false" disabled><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Весь чертёж</button>
+  <div class="recipeHead"><h2>Рецепты</h2><span id="recipeCount"></span></div>
+  <nav id="recipes" aria-label="Рецепты"></nav>
+  <div class="emptyRecipes"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg><span>Здесь появятся рецепты загруженного плана</span></div>
+</aside>
+<main>
+  <div class="workspaceHead">
+    <div class="selection">
+      <strong id="title">Блок рецепта</strong>
+      <p id="status" role="status">Откройте план «Для сборки» или импортируйте сохранённый проект.</p>
+    </div>
+    <div class="exportActions">
+      <button id="compare" aria-label="К сравнению" disabled title="Выберите доступную для экспорта раскладку"><svg class="icon" aria-hidden="true"><use href="#i-compare"/></svg><span>К сравнению</span></button>
+      <button id="export" disabled><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Строка для Factorio</button>
+    </div>
+  </div>
+  <div class="bar">
+    <label class="viewSelect"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg><span>Вид</span> <select id="stage"><option value="block">Блок рецепта</option><option value="column">Один ряд</option></select><select id="assemblyStage" hidden><option value="powered">Электроснабжение и освещение</option><option value="routed">Межблочные трассы и периметр</option><option value="factory">Все блоки и маяки</option></select></label>
+    <div id="angleControls" role="group" aria-label="Поворот" hidden><button type="button" id="turnLeft" aria-label="Повернуть влево на 90°" title="Повернуть влево на 90°"><svg class="icon" aria-hidden="true"><use href="#i-ccw"/></svg></button><output id="angleValue"></output><button type="button" id="turnRight" aria-label="Повернуть вправо на 90°" title="Повернуть вправо на 90°"><svg class="icon" aria-hidden="true"><use href="#i-cw"/></svg></button></div>
+    <div id="variantControls" role="group" aria-label="Выбор раскладки" hidden><button type="button" id="previousVariant" aria-label="Предыдущая раскладка" title="Предыдущая раскладка" disabled><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button><span id="variantStatus" role="status"></span><button type="button" id="nextVariant" aria-label="Следующая раскладка" title="Следующая раскладка" disabled><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button></div>
+    <div class="viewActions">
+      <button id="analyze" aria-controls="analysis" aria-pressed="false" hidden><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg>Анализ эффективности</button>
+      <button id="fit" title="Вписать схему" aria-label="Вписать схему"><svg class="icon" aria-hidden="true"><use href="#i-fit"/></svg><span>Вписать схему</span></button>
+    </div>
+  </div>
+  <p id="advantages" hidden><svg class="icon" aria-hidden="true"><use href="#i-award"/></svg><strong>Преимущества</strong><span id="advantagesText"></span></p>
+<div id="startupHints" role="region" aria-labelledby="startupTitle" hidden><strong id="startupTitle">Ручной запуск</strong><ul id="startupList"></ul></div>
+<div id="assemblyWork" hidden><progress id="assemblyProgress" aria-label="Ход поиска раскладки фабрики"></progress> <button id="cancelAssembly" type="button">Отменить</button></div>
+<button id="retryAssembly" type="button" hidden>Повторить поиск</button>
+<div id="extendedOffer" hidden>
+<p id="extendedWarning">В пределах обычного поиска рабочей раскладки не найдено. Расширенный поиск проверяет больше вариантов и может занять больше времени.</p>
+<button id="extendSearch" type="button" aria-describedby="extendedWarning">Запустить расширенный поиск</button>
+<div id="gridOffer" hidden>
+<p id="gridWarning">Можно сосредоточить поиск на рядах с поперечными проходами. Настройки изменятся на 2 ветви на этап и 6 вариантов на способ. Расчёт может занять несколько минут.</p>
+<button id="tryGrid" type="button" aria-describedby="gridWarning">Проверить ряды с проходами</button>
+</div>
+</div>
+<div id="exportPanel" hidden><textarea id="exchange" rows="3" readonly aria-label="Строка для импорта в Factorio"></textarea><button id="copyExchange" disabled><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Скопировать</button> <span id="exportStatus" role="status"></span></div>
+<div id="drawing"><canvas id="scene" aria-label="Тайловая схема производства"></canvas>
+<div id="resourceTip" role="tooltip" hidden><strong></strong><span></span></div>
+<div id="analysis" hidden role="region" aria-label="Анализ эффективности">
+<h2>Локальная логистика</h2>
+<div id="comparison"><button id="beforeRoutes">До</button><button id="afterRoutes">После</button></div>
+<p id="savedRoutes"></p><strong id="issueCount" aria-live="polite"></strong>
+<p>Выбери участок, чтобы приблизить его. Обходы могут быть нужны из-за препятствий.</p>
+<div id="issueList"></div></div></div>
+<div class="hint"><svg class="icon" aria-hidden="true"><use href="#i-mouse"/></svg><p id="detail">Колесо меняет масштаб, перетаскивание сдвигает схему. Наведите на манипулятор для просмотра захвата и выкладки, на подземное устье — для поиска пары.</p></div>
+<details id="sceneDetails" hidden><summary><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Подробности раскладки</summary>
+<div id="inserterLegend"><strong>Манипуляторы</strong></div>
+<div id="appliedScenarios" role="region" aria-labelledby="appliedScenariosTitle" hidden><h2 id="appliedScenariosTitle">Как получена раскладка</h2><dl id="appliedScenarioList"></dl></div>
+<h2 id="listHeading">Входы и выходы</h2><ul id="flows"></ul></details>
+<details id="failedRuns" hidden><summary id="failedSummary">Отклонённые варианты</summary><ul id="failedList"></ul></details></main></section>
+<script src="js/builderCore.generated.js"></script>
+<script src="js/ui/searchClient.js"></script>
+<script src="js/ui/projectFile.js"></script>
+<script src="js/ui/comparisonAnalysis.js"></script>
+<script src="js/ui/comparison.js"></script>
+<script src="js/ui/transportView.js"></script>
+<script src="js/ui/sceneView.js"></script>
+<script src="js/ui/settings.js"></script>
+<script src="js/ui/recipeIcons.generated.js"></script>
+<script src="js/ui/visualizer.js"></script></html>

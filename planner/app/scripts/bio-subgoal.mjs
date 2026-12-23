@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright-core';
+import { readFileSync } from 'node:fs';
+const model=JSON.parse(readFileSync('public/model.json','utf8'));
+const recipes=['se-biological-science-pack-1','se-biological-catalogue-1','se-bio-combustion-data','se-biomechanical-data','se-biochemical-data','se-genetic-data'];
+const plan={version:3,name:'Биопакет 1 — подцель',raw:[],targets:[{id:'T',item:'se-biological-science-pack-1',rate:1/60,settings:{}}],rows:recipes.map(recipe=>({id:recipe,recipe,owner:'T',custom:null}))};
+const browser=await chromium.launch({channel:'msedge'});
+try{
+ const ctx=await browser.newContext({viewport:{width:1600,height:1000}});const p=await ctx.newPage();p.setDefaultTimeout(10000);const errors=[];p.on('pageerror',e=>errors.push(e.message));
+ await p.addInitScript(plan=>{if(localStorage.getItem('bio.ready'))return;localStorage.setItem('bio.ready','1');localStorage.setItem('se-planner.help.seen','1');localStorage.setItem('se-planner.plan.v1',JSON.stringify(plan));},plan);
+ await p.goto('http://127.0.0.1:5173');
+ const saved=()=>p.evaluate(()=>{const x=JSON.parse(localStorage.getItem('se-planner.project.v1'));return x.packs.find(pk=>pk.id===x.active).plan;});
+ const catalogue=p.locator('.row-card:has(.row-recipe > [data-icon="item/se-biological-catalogue-1"])');
+ await catalogue.getByText('⇲ подцель',{exact:true}).click();
+ await p.locator('.target.sub').waitFor();
+ const id=(await saved()).targets.find(t=>t.parent).id;
+ const source=p.locator('.row-card:has(.row-recipe > [data-icon="item/se-biochemical-data"])');
+ const dirty=source.locator('.chip.out').filter({has:p.locator('[data-icon$="/se-contaminated-bio-sludge"]')});await dirty.click();
+ await p.locator('.modal').getByText(/Переработка:/).waitFor();
+ const choices=await p.locator('.modal .recipe-opt').first().getAttribute('class');assert.ok(choices);
+ const cleanup=p.locator('.modal .recipe-opt').filter({hasText:model.recipes['se-bio-sludge-decontamination'].name.ru}).first();await cleanup.click();
+ const row=(await saved()).rows.find(r=>r.recipe==='se-bio-sludge-decontamination');assert.equal(row.owner,id);
+ const selected=p.locator('.row-card:has(.row-recipe > [data-icon="item/se-contaminated-scrap"])');await selected.waitFor();
+ assert.ok(!/Строка не используется/.test(await selected.innerText()));
+ await p.screenshot({path:'../review-artifacts/bio-subgoal-fixed.png',fullPage:true});
+ await p.keyboard.press('Control+z');assert.ok(!(await saved()).rows.some(r=>r.recipe==='se-bio-sludge-decontamination'));
+ await p.keyboard.press('Control+y');assert.equal((await saved()).rows.find(r=>r.recipe==='se-bio-sludge-decontamination').owner,id);
+ await p.reload();await p.locator('.header').waitFor();assert.equal((await saved()).rows.find(r=>r.recipe==='se-bio-sludge-decontamination').owner,id);
+ assert.deepEqual(errors,[]);
+ console.log('✓ Биокаталог выделен: переработка загрязнённых биоотходов добавляется в подцель, работает, отменяется и сохраняется');
+}finally{await browser.close();}

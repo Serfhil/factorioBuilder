@@ -1,0 +1,392 @@
+:root {
+  color-scheme: dark;
+  --page: #121417;
+  --panel: #1c1f24;
+  --surface: #25292f;
+  --hover: #32373f;
+  --deep: #16191e;
+  --line: #30353b;
+  --edge: #3d434c;
+  --text: #f2f3f5;
+  --quiet: #c1c7d0;
+  --muted: #9fa8b5;
+  --amber: #ffad4e;
+  --amber-text: #ffbd6c;
+  --selected: #392d21;
+  --good: #8ed8b2;
+  --bad: #ff9b87;
+  --radius: 8px;
+  /* Цвета поля схемы сохраняются независимо от темы интерфейса. */
+  --bg: #1b1a1a;
+  --border: #4a4644;
+}
+
+* { box-sizing: border-box; scrollbar-color: #515862 transparent; scrollbar-width: thin; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--page); color: var(--text); font: 14px/1.4 "Segoe UI", system-ui, sans-serif; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; }
+h2 { font-size: 16px; font-weight: 600; }
+ul { padding-left: 18px; }
+.symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
+.icon {
+  width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75;
+  stroke-linecap: round; stroke-linejoin: round; flex: none; pointer-events: none;
+}
+button, input, textarea, select, .file {
+  font: inherit; color: inherit; min-width: 0; max-width: 100%;
+  border: 1px solid var(--edge); border-radius: var(--radius);
+}
+button, .file {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 36px; padding: 6px 13px; line-height: 1.35; font-weight: 500;
+  background: var(--surface); cursor: pointer; transition: color .14s, background .14s, border-color .14s;
+}
+button:hover:enabled, .file:hover { background: var(--hover); border-color: #636d7a; color: #fff; }
+button:disabled { cursor: default; color: #838b96; border-color: var(--line); background: transparent; }
+button[aria-pressed=true] { color: var(--amber-text); background: var(--selected); border-color: #815a30; }
+:where(button, input, select, textarea, summary):focus-visible, .file:focus-within {
+  outline: 2px solid var(--amber); outline-offset: 2px;
+}
+.file { position: relative; overflow: hidden; }
+.file input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+input, select, textarea { background: var(--deep); padding: 7px 10px; accent-color: var(--amber); }
+select { cursor: pointer; min-height: 36px; }
+select:hover:enabled, input[type=number]:hover { border-color: #737e8c; }
+:is(#export, #copyExchange, #rulesApply, #saveComparison):enabled, body:has(#overview:disabled) .planFile {
+  color: #25190b; font-weight: 650; border-color: #ffc37b; background: var(--amber);
+}
+:is(#export, #copyExchange, #rulesApply, #saveComparison):enabled:hover,
+body:has(#overview:disabled) .planFile:hover { background: #ffc075; }
+
+/* Панель проекта */
+header, h1, .projectActions, .exportActions, .workspaceHead, .bar, .bar > *, .recipeHead, .hint, #assemblyWork {
+  display: flex; align-items: center;
+}
+header {
+  padding: 0 20px; min-height: 64px; gap: 14px; background: #191c20;
+  border-bottom: 1px solid var(--line);
+}
+h1 { gap: 10px; white-space: nowrap; font-size: 18px; letter-spacing: -.45px; font-weight: 650; }
+.brand { width: 32px; height: 32px; }
+#engineName { margin-left: 5px; padding-left: 15px; border-left: 1px solid var(--edge); color: var(--quiet); font-size: 14px; font-weight: 500; letter-spacing: 0; }
+.planFile { margin-left: 12px; }
+body:has(#overview:enabled) .planFile .icon { color: var(--amber); }
+.projectActions { margin-left: auto; gap: 4px; }
+.projectActions button, .viewActions button, #rulesClose, #closeComparison { border-color: transparent; background: transparent; }
+.projectActions button:enabled, .viewActions button { color: var(--quiet); }
+.projectActions button:hover:enabled, .viewActions button:hover { background: var(--surface); color: var(--text); }
+.projectActions button:disabled { color: #7f8792; }
+.projectActions::after { content: ""; height: 22px; border-right: 1px solid var(--edge); }
+.notices span:not(:empty) {
+  display: block; padding: 6px 20px; background: #1b2128; border-bottom: 1px solid var(--line);
+  color: #b5c8da; font-size: 13px; overflow-wrap: anywhere;
+}
+
+/* Выбор рецепта */
+section { display: grid; grid-template-columns: 280px minmax(0, 1fr); align-items: start; gap: 12px; padding: 12px; }
+aside, main, #analysis {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+  padding: 12px; min-width: 0;
+}
+aside { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; }
+#overview { justify-content: flex-start; gap: 11px; width: 100%; padding: 11px 14px; font-weight: 600; }
+#overview:enabled:not([aria-pressed=true]) .icon { color: var(--amber-text); }
+.recipeHead { gap: 9px; margin: 16px 3px 0; padding: 16px 4px 0; border-top: 1px solid var(--line); }
+#recipeCount:not(:empty) {
+  min-width: 23px; padding: 1px 6px; border-radius: 6px; background: var(--hover); color: var(--quiet);
+  font-size: 12px; font-weight: 600; text-align: center; font-variant-numeric: tabular-nums;
+}
+#recipes h3 {
+  font-size: 11px; line-height: 1.5; font-weight: 600; color: var(--muted); text-transform: uppercase;
+  letter-spacing: .075em; margin: 18px 7px 6px;
+}
+#recipes button {
+  display: flex; width: 100%; gap: 10px; text-align: left; justify-content: flex-start;
+  overflow-wrap: anywhere; padding: 9px 10px; margin: 3px 0; background: transparent;
+  border-color: transparent; color: #dbe0e6;
+}
+#recipes button:hover { background: var(--surface); color: #fff; }
+#recipes [aria-pressed=true], #overview[aria-pressed=true], #settingsNav button[aria-pressed=true]:enabled {
+  background: var(--selected); color: var(--amber-text); border-color: #74502d;
+  box-shadow: inset 3px 0 var(--amber); font-weight: 600;
+}
+.recipeIcon { width: 24px; height: 24px; flex: none; display: grid; place-items: center; }
+.recipeIcon.loaded { filter: drop-shadow(0 1px 2px #0006); }
+.recipeIcon:not(.loaded)::before { content: ""; width: 11px; height: 11px; border: 1.5px solid currentColor; transform: rotate(45deg); border-radius: 3px; }
+.emptyRecipes { display: grid; justify-items: center; text-align: center; color: var(--muted); padding: 30px 14px; gap: 12px; }
+.emptyRecipes .icon { width: 34px; height: 34px; color: #788394; stroke-width: 1.2; }
+#recipes:not(:empty) + .emptyRecipes { display: none; }
+
+/* Команды текущей схемы */
+.workspaceHead { justify-content: space-between; gap: 12px; padding: 2px 5px 12px; }
+.selection { min-width: 0; overflow-wrap: anywhere; }
+#title { font-size: 20px; line-height: 1.3; letter-spacing: -.3px; font-weight: 650; }
+#status, #exportStatus, #detail { white-space: pre-line; overflow-wrap: anywhere; }
+#status { color: var(--muted); margin-top: 4px; font-size: 13px; font-variant-numeric: tabular-nums; }
+#status.error, #comparisonStatus.error, #rulesError { color: var(--bad); }
+.exportActions { gap: 8px; flex: none; }
+.exportActions button { min-height: 38px; }
+.bar {
+  gap: 10px; flex-wrap: wrap; font-size: 13px; padding: 10px 4px;
+  border-top: 1px solid var(--line);
+}
+.bar > * { min-width: 0; max-width: 100%; }
+.viewSelect { gap: 7px; color: var(--muted); }
+.viewSelect select { color: var(--text); }
+.viewActions { gap: 6px; margin-left: auto; flex-wrap: wrap; }
+.viewActions button { padding-inline: 9px; }
+#analyze[aria-pressed=true] { background: var(--selected); color: var(--amber-text); }
+#angleControls, #variantControls {
+  border: 1px solid var(--edge); border-radius: var(--radius); background: var(--deep);
+  font-variant-numeric: tabular-nums; justify-content: space-between;
+}
+:is(#angleControls,#variantControls) button {
+  padding: 0; min-width: 34px; min-height: 34px; border: none; border-radius: 7px; background: transparent;
+}
+:is(#angleControls,#variantControls) button:enabled:hover { background: var(--hover); color: var(--amber-text); }
+:is(#angleControls,#variantControls) button:disabled { color: #545e6a; }
+#angleValue, #variantStatus { overflow-wrap: anywhere; text-align: center; min-width: 5ch; padding: 0 5px; line-height: 1.25; font-weight: 500; }
+#advantages { display: flex; align-items: baseline; gap: 8px; padding: 0 5px 10px; color: var(--quiet); font-size: 13px; }
+#advantages strong, #advantages .icon, #savedRoutes { color: var(--good); }
+#advantages strong { font-weight: 600; padding-right: 10px; margin-right: 2px; border-right: 1px solid var(--edge); }
+#advantages .icon { align-self: flex-start; }
+#advantagesText { overflow-wrap: anywhere; }
+#assemblyWork { gap: 12px; margin: 0 4px 10px; }
+progress { appearance: none; flex: 1; min-width: 0; height: 6px; border: 0; border-radius: 5px; overflow: hidden; background: var(--edge); }
+progress::-webkit-progress-bar { background: var(--edge); }
+progress::-webkit-progress-value { background: var(--amber); border-radius: 5px; }
+progress::-moz-progress-bar { background: var(--amber); }
+#startupHints, #extendedOffer {
+  border-left: 3px solid var(--amber); background: #342b21; padding: 11px 14px;
+  margin: 0 0 12px; border-radius: 5px; color: #f4d9b6;
+}
+#extendedOffer button { margin-top: 8px; }
+#gridOffer { margin-top: 12px; }
+#retryAssembly, #exportPanel { margin-bottom: 10px; }
+#exchange { display: block; width: 100%; margin-bottom: 8px; font: 13px/1.45 Consolas, monospace; resize: vertical; }
+#exportStatus { color: var(--quiet); font-size: 13px; margin-left: 10px; }
+
+#drawing { display: flex; gap: 10px; position: relative; }
+#resourceTip {
+  position: absolute; z-index: 1; pointer-events: none; width: max-content; max-width: min(300px, 85%);
+  padding: 7px 11px; border: 1px solid #716b64; border-radius: var(--radius);
+  color: #fff; background: #211f1ef7; box-shadow: 0 3px 12px #0006;
+  font-size: 14px; line-height: 1.4; overflow-wrap: anywhere;
+}
+#resourceTip span { display: block; font-size: 12px; color: #d0c9c2; }
+canvas { display: block; background: var(--bg); width: 100%; min-width: 0; flex: 1; height: 65vh; touch-action: none; cursor: grab; border: 1px solid var(--border); border-radius: var(--radius); }
+
+/* Подсказки, подробности и анализ */
+.hint { align-items: flex-start; gap: 8px; padding: 9px 3px 0; color: var(--muted); font-size: 13px; }
+.hint .icon { width: 16px; height: 18px; }
+#detail { min-height: 1.45em; }
+details { margin-top: 10px; padding: 10px 12px; border-radius: var(--radius); background: var(--surface); }
+summary { display: flex; align-items: center; gap: 9px; font-weight: 550; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after {
+  content: ""; flex: none; width: 7px; height: 7px; margin: 0 4px 4px auto;
+  transform: rotate(45deg); border: solid var(--muted); border-width: 0 1.5px 1.5px 0;
+}
+details[open] summary::after { transform: rotate(225deg); margin-bottom: -4px; }
+summary:hover { color: var(--amber-text); }
+#inserterLegend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 14px 0; }
+#inserterLegend span { display: inline-flex; align-items: center; gap: 6px; }
+#inserterLegend span::before {
+  content: ""; width: 13px; height: 13px; border-radius: 2px; background: var(--arm-color);
+  box-shadow: inset 0 0 0 1px #ffffff30;
+}
+#appliedScenarios { margin: 14px 0; padding-bottom: 12px; border-bottom: 1px solid var(--edge); }
+dt, #analysis p, #issueList small { color: var(--quiet); font-size: 13px; }
+dt { margin-top: 10px; color: var(--amber-text); font-weight: 600; }
+dd, #flows, #failedList { overflow-wrap: anywhere; }
+details ul, details li, #analysis p { margin-block: 6px; }
+#analysis { flex: 0 0 268px; height: 65vh; overflow: auto; background: var(--surface); }
+#comparison { display: flex; gap: 6px; margin: 10px 0; }
+#comparison button { flex: 1; }
+#issueList button { display: block; width: 100%; text-align: left; margin: 6px 0; padding: 9px 11px; border-left: 3px solid var(--tint); }
+#issueList small { display: block; margin-top: 5px; }
+
+/* Общие элементы диалогов */
+dialog {
+  width: min(860px, 96vw); max-width: 96vw; max-height: 94dvh; padding: 0; background: var(--panel);
+  color: var(--text); border: 1px solid var(--edge); border-radius: 14px; box-shadow: 0 24px 80px #0009;
+}
+dialog::backdrop { background: #080a0dd4; backdrop-filter: blur(3px); }
+.settingsHead, .compare-head, .ruleActions, .compare-foot, .compare-line, dialog h2 {
+  display: flex; align-items: center; gap: 10px;
+}
+.settingsHead, .compare-head { padding: 13px 20px; border-bottom: 1px solid var(--line); }
+dialog h2 { font-size: 19px; }
+dialog h2 .icon { color: var(--amber); width: 22px; height: 22px; }
+#settingsEngine { color: var(--muted); font-size: 13px; }
+#rulesClose, #closeComparison { margin-left: auto; color: var(--quiet); padding-inline: 8px; }
+#rulesClose:hover, #closeComparison:hover { background: var(--hover); }
+.ruleActions, .compare-foot {
+  justify-content: flex-end; padding: 14px 20px; border-top: 1px solid var(--line);
+}
+.ruleActions button { padding-inline: 18px; }
+#settingsEffect { flex: 1; color: var(--quiet); font-size: 13px; }
+#rulesError:not(:empty) { padding: 8px 20px; }
+#compareDialog { width: min(680px, 94vw); }
+#comparisonForm { padding: 16px 20px 0; }
+#comparisonView { margin-bottom: 12px; color: var(--amber-text); overflow-wrap: anywhere; }
+.compare-line { justify-content: space-between; }
+#compareDialog label { font-weight: 600; }
+#compareDialog textarea { width: 100%; margin: 6px 0 12px; padding: 10px; resize: vertical; font: 13px/1.45 Consolas, monospace; }
+#builderString, #comparisonHint { color: var(--quiet); }
+#comparisonHint { font-size: 13px; }
+.compare-foot { padding-inline: 0; margin-top: 16px; flex-wrap: wrap; }
+#comparisonStatus { overflow-wrap: anywhere; color: var(--good); flex: 1 1 200px; user-select: text; }
+
+/* Разделы настроек */
+#rulesForm { display: flex; flex-direction: column; height: min(682px, 93dvh); }
+.settingsBody { flex: 1; display: grid; grid-template-columns: 198px minmax(0,1fr); min-height: 0; }
+#settingsNav { overflow: auto; padding: 14px 10px; border-right: 1px solid var(--line); background: var(--deep); }
+#settingsNav button {
+  width: 100%; justify-content: flex-start; padding: 11px 13px; color: var(--quiet); margin: 1px 0;
+  background: transparent; border-color: transparent; gap: 11px;
+}
+#settingsNav button:hover { background: var(--surface); }
+#settingsNav button, #recipes button { transition: none; }
+#settingsContent { overflow: auto; padding: 20px 24px; scroll-padding: 12px; }
+#settingsContent h3 { margin-bottom: 8px; font-size: 18px; font-weight: 600; }
+#settingsContent p, #settingsContent small { color: var(--quiet); font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; }
+#settingsContent p { margin: 6px 0 16px; }
+#settingsContent fieldset {
+  min-width: 0; border: 1px solid var(--edge); border-radius: 10px; background: #202329;
+  margin: 14px 0; padding: 8px 14px 12px;
+}
+#settingsContent legend { color: var(--amber-text); padding: 0 6px; font-weight: 600; }
+#settingsContent fieldset p:last-child { margin-bottom: 0; }
+#settingsContent label:not(.file) { display: flex; gap: 10px; align-items: center; padding: 6px 0; }
+#settingsContent .settingRow { justify-content: space-between; }
+#settingsContent input[type=number] { width: 9ch; }
+#settingsContent input[type=checkbox] { margin: 0; width: 17px; height: 17px; flex: none; cursor: pointer; }
+#settingsContent label:has(:disabled) { color: var(--muted); }
+#scenarioFields select { width: 68%; }
+#priorityList { margin: 16px 0; padding: 0; counter-reset: rank; }
+#priorityList li {
+  display: flex; align-items: center; gap: 6px; margin: 6px 0; padding: 7px 10px;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+}
+#priorityList li::before {
+  counter-increment: rank; content: counter(rank); color: var(--quiet); width: 28px;
+  text-align: center; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+#priorityList li:first-child { background: var(--selected); border-color: #74502d; }
+#priorityList li:first-child::before, #priorityList li:first-child span { color: var(--amber-text); font-weight: 600; }
+#priorityList span { flex: 1; margin-left: 3px; }
+#priorityList button { min-height: 32px; width: 34px; padding: 0; font-size: 18px; }
+#priorityList button:enabled { background: var(--deep); }
+#priorityList button:enabled:hover { color: var(--amber); }
+#priorityReset { margin-bottom: 8px; }
+#searchReset { margin: 0 6px 6px 0; }
+
+/* Адаптация панелей */
+@media (max-width:1100px) {
+  #drawing { flex-direction: column; }
+  #drawing canvas { flex: none; }
+  #analysis { flex: none; height: auto; max-height: 34vh; }
+  header { padding-inline: 14px; gap: 9px; }
+  .planFile { margin-left: 0; }
+  .projectActions span { display: none; }
+  .projectActions button { width: 38px; padding-inline: 0; }
+  .projectActions::after { margin-left: 6px; }
+  .workspaceHead { flex-wrap: wrap; }
+  .exportActions { flex: 0 1 auto; }
+  #advantages { display: block; line-height: 1.55; }
+  #advantages .icon { margin-right: 6px; vertical-align: -4px; }
+  #advantages strong { margin-right: 9px; }
+}
+@media (min-width:801px) and (max-width:1040px) {
+  #compare span, #fit span, .viewSelect span { display: none; }
+  #fit, #compare { padding: 6px; width: 36px; }
+  .bar { gap: 6px; padding-inline: 0; }
+  .workspaceHead { padding-inline: 0; }
+  .exportActions button { padding-inline: 8px; }
+  .viewSelect { max-width: 100%; }
+  .viewActions { margin-left: auto; }
+}
+@media (max-width:800px) {
+  section { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 8px; }
+  aside { position: static; max-height: none; }
+  canvas { height: 52vh; }
+  #rulesButton span { display: none; }
+  #recipes h3 { margin: 4px 5px 2px; }
+  .recipeHead { margin: 0 0 0 auto; padding: 0; border: none; }
+  aside { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 8px 10px; }
+  #overview { width: auto; padding: 7px 10px; }
+  #recipes, .emptyRecipes { flex-basis: 100%; }
+  .emptyRecipes { display: flex; padding: 10px 3px; text-align: left; }
+  #recipes { max-height: 140px; overflow-y: auto; padding-right: 4px; }
+  #recipes button { padding: 4px 8px; margin: 2px 0; font-size: 13px; gap: 6px; }
+  #recipes .recipeIcon { transform: scale(.85); }
+  #recipes > div { display: flex; flex-wrap: wrap; align-items: stretch; column-gap: 6px; }
+  #recipes h3 { flex-basis: 100%; }
+  #recipes button { width: auto; max-width: 100%; border-color: var(--line); }
+  .workspaceHead { padding-inline: 0; }
+}
+@media (max-width:700px) {
+  header { display: grid; grid-template-columns: 1fr auto auto; padding: 10px 12px; gap: 8px; }
+  h1 { grid-column: 1/3; font-size: 16px; gap: 7px; }
+  .brand { width: 26px; height: 26px; }
+  #engineName { margin-left: 3px; padding-left: 10px; font-size: 13px; }
+  #rulesButton { grid-row: 1; grid-column: 3; width: 38px; padding-inline: 0; justify-self: end; }
+  .projectActions { grid-column: 2/4; }
+  .projectActions::after { display: none; }
+  .planFile { justify-self: start; }
+  .exportActions { gap: 6px; flex-wrap: wrap; }
+  .exportActions button { padding: 6px 9px; font-size: 13px; gap: 6px; }
+  .bar { padding-inline: 0; gap: 7px; justify-content: space-between; }
+  .viewActions { margin-left: 0; }
+  .viewActions button { padding-inline: 5px; }
+  .settingsBody { grid-template-columns: minmax(0,1fr); grid-template-rows: auto minmax(0,1fr); }
+  #settingsNav { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border: 0; padding: 6px; gap: 3px; }
+  #settingsNav button { justify-content: center; font-size: 12px; padding: 5px 1px; margin: 0; min-height: 32px; }
+  #settingsNav .icon { display: none; }
+  #settingsContent { padding: 14px; }
+  #settingsContent .settingRow { flex-wrap: wrap; }
+  #scenarioFields select { width: 100%; }
+  .settingsHead, .compare-head { padding: 8px 12px; gap: 6px; }
+  dialog h2 { font-size: 17px; }
+  .ruleActions { flex-wrap: wrap; gap: 6px; padding: 8px 12px; }
+  #settingsEffect:not(:empty) { flex-basis: 100%; }
+  #priorityList li { padding: 5px; gap: 4px; }
+  #priorityList li::before { width: 19px; }
+  #priorityList span { font-size: 13px; }
+}
+@media (max-width:480px) {
+  .viewSelect { flex: 1; }
+  .viewSelect select { flex: 1; }
+  .bar:has(#analyze[hidden]) .viewActions { order: 1; }
+  .bar:has(#analyze[hidden]) .viewSelect { order: 0; flex-basis: calc(100% - 43px); }
+  #angleControls, #variantControls { order: 2; }
+  #fit span { display: none; }
+  #fit { width: 36px; border-color: var(--edge); }
+  .bar:has(#analyze:not([hidden])) .viewSelect { flex-basis: 100%; }
+  .bar:has(#analyze:not([hidden])) .viewActions { flex: 1 0 100%; justify-content: space-between; }
+  .viewActions button { padding-inline: 3px; }
+  .exportActions { flex: 1 1 100%; }
+  .exportActions button { flex: 1 0 auto; }
+  .bar { padding-block: 8px; }
+  #variantControls { flex: 1; }
+  .workspaceHead { gap: 8px; padding-block: 0 9px; }
+  #status { margin-top: 2px; }
+  #advantages { padding-inline: 1px; }
+  #angleValue { min-width: 4ch; }
+  #settingsEngine { display: none; }
+  #title { font-size: 18px; }
+  .hint, #advantages, #status { font-size: 12px; }
+}
+@media (max-width:365px) {
+  #compare span { display: none; }
+  #compare { flex: none; }
+  .planFile { font-size: 13px; padding-inline: 8px; }
+  .projectActions { gap: 0; }
+  .projectActions button { width: 34px; }
+  .settingsHead, .compare-head { padding-inline: 8px; }
+  .compare-line { align-items: flex-start; flex-direction: column; margin-bottom: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  button, .file { transition: none; }
+}

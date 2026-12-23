@@ -1,0 +1,1110 @@
+{
+  "targets": [
+    {
+      "product": "iron-ore",
+      "rate": 0.8,
+      "unit": "items/s"
+    }
+  ],
+  "settings": {
+    "machines": {
+      "hard-recycling": "se-recycling-facility"
+    },
+    "build_defaults": {
+      "belt": [
+        "express-transport-belt"
+      ],
+      "pipe": [
+        "pipe"
+      ],
+      "underground_pipe": [
+        "pipe-to-ground"
+      ],
+      "pump": [
+        "pump"
+      ],
+      "tank": [
+        "storage-tank"
+      ],
+      "pole": [
+        "medium-electric-pole"
+      ],
+      "inserter": [
+        "fast-inserter"
+      ],
+      "lamp": [
+        "small-lamp"
+      ],
+      "tile": [
+        "refined-concrete"
+      ]
+    }
+  },
+  "surface": {
+    "kind": "ground",
+    "name": "Nauvis"
+  },
+  "balance": {
+    "status": "ok",
+    "imports": {
+      "se-scrap": 8
+    },
+    "deficit": {}
+  },
+  "recipes": [
+    {
+      "recipe": "se-scrap-hard-recycling",
+      "target": 1,
+      "lanes": 2,
+      "machines": 8,
+      "equipment": {
+        "machine": "se-recycling-facility",
+        "modules": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "beacon": null
+      },
+      "crafts_per_second": 8,
+      "flows": {
+        "iron-ore": 0.8,
+        "copper-ore": 0.8,
+        "stone": 0.8,
+        "heavy-oil": 0.8,
+        "se-scrap": -8
+      }
+    }
+  ],
+  "meta": {
+    "source": "calculator-backend",
+    "model": {
+      "source": "data-raw-dump.json",
+      "factorio": "2.1",
+      "langs": [
+        "ru",
+        "en"
+      ],
+      "fluidbox_indices": true
+    },
+    "entities": {
+      "se-recycling-facility": {
+        "category": "crafting-machine",
+        "role": "machine",
+        "size": {
+          "w": 7,
+          "h": 7
+        },
+        "placement": "any",
+        "collision_box": [
+          [
+            -3.3,
+            -3.3
+          ],
+          [
+            3.3,
+            3.3
+          ]
+        ],
+        "selection_box": [
+          [
+            -3.5,
+            -3.5
+          ],
+          [
+            3.5,
+            3.5
+          ]
+        ],
+        "items": [
+          "se-recycling-facility"
+        ],
+        "module_slots": 4,
+        "collision_mask": {
+          "layers": {
+            "water_tile": true,
+            "item": true,
+            "object": true,
+            "player": true,
+            "elevated_rail": true
+          }
+        },
+        "energy_usage": "100kW",
+        "fluid_boxes": [
+          {
+            "production_type": "input",
+            "volume": 1000,
+            "pipe_connections": [
+              {
+                "flow_direction": "input",
+                "position": [
+                  0,
+                  -3
+                ],
+                "direction": 0
+              }
+            ]
+          },
+          {
+            "production_type": "output",
+            "volume": 1000,
+            "pipe_connections": [
+              {
+                "flow_direction": "output",
+                "position": [
+                  3,
+                  0
+                ],
+                "direction": 4
+              }
+            ]
+          },
+          {
+            "production_type": "output",
+            "volume": 1000,
+            "pipe_connections": [
+              {
+                "flow_direction": "output",
+                "position": [
+                  0,
+                  3
+                ],
+                "direction": 8
+              }
+            ]
+          },
+          {
+            "production_type": "output",
+            "volume": 1000,
+            "pipe_connections": [
+              {
+                "flow_direction": "output",
+                "position": [
+                  -3,
+                  0
+                ],
+                "direction": 12
+              }
+            ]
+          }
+        ],
+        "usesBeacons": true
+      },
+      "express-transport-belt": {
+        "category": "transport-belt",
+        "role": "belt",
+        "size": {
+          "w": 1,
+          "h": 1
+        },
+        "placement": "ground",
+        "collision_box": [
+          [
+            -0.4,
+            -0.4
+          ],
+          [
+            0.4,
+            0.4
+          ]
+        ],
+        "selection_box": [
+          [
+            -0.5,
+            -0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "items": [
+          "express-transport-belt"
+        ],
+        "speed": 0.09375,
+        "related_underground_belt": "express-underground-belt",
+        "collision_mask": {
+          "layers": {
+            "floor": true,
+            "meltable": true,
+            "object": true,
+            "transport_belt": true,
+            "water_tile": true,
+            "space_tile": true
+          }
+        },
+        "family": [
+          "express-transport-belt",
+          "express-underground-belt",
+          "express-splitter",
+          "aai-express-loader"
+        ]
+      },
+      "express-underground-belt": {
+        "category": "underground-belt",
+        "role": "belt",
+        "size": {
+          "w": 1,
+          "h": 1
+        },
+        "placement": "ground",
+        "collision_box": [
+          [
+            -0.4,
+            -0.4
+          ],
+          [
+            0.4,
+            0.4
+          ]
+        ],
+        "selection_box": [
+          [
+            -0.5,
+            -0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "items": [
+          "express-underground-belt"
+        ],
+        "max_distance": 9,
+        "speed": 0.09375,
+        "collision_mask": {
+          "layers": {
+            "floor": true,
+            "meltable": true,
+            "object": true,
+            "transport_belt": true,
+            "water_tile": true,
+            "space_tile": true
+          }
+        }
+      },
+      "express-splitter": {
+        "category": "splitter",
+        "role": "belt",
+        "size": {
+          "w": 2,
+          "h": 1
+        },
+        "placement": "ground",
+        "collision_box": [
+          [
+            -0.9,
+            -0.4
+          ],
+          [
+            0.9,
+            0.4
+          ]
+        ],
+        "selection_box": [
+          [
+            -0.9,
+            -0.5
+          ],
+          [
+            0.9,
+            0.5
+          ]
+        ],
+        "items": [
+          "express-splitter"
+        ],
+        "speed": 0.09375,
+        "related_transport_belt": "express-transport-belt",
+        "collision_mask": {
+          "layers": {
+            "floor": true,
+            "meltable": true,
+            "object": true,
+            "transport_belt": true,
+            "water_tile": true,
+            "space_tile": true
+          }
+        }
+      },
+      "aai-express-loader": {
+        "category": "loader-1x1",
+        "role": "belt",
+        "size": {
+          "w": 1,
+          "h": 1
+        },
+        "placement": "ground",
+        "collision_box": [
+          [
+            -0.4,
+            -0.45
+          ],
+          [
+            0.4,
+            0.45
+          ]
+        ],
+        "selection_box": [
+          [
+            -0.5,
+            -0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "items": [
+          "aai-express-loader"
+        ],
+        "filter_count": 5,
+        "speed": 0.09375,
+        "collision_mask": {
+          "layers": {
+            "floor": true,
+            "meltable": true,
+            "object": true,
+            "transport_belt": true,
+            "water_tile": true,
+            "space_tile": true
+          }
+        }
+      },
+      "pipe": {
+        "category": "pipe",
+        "role": "pipe",
+        "size": {
+          "w": 1,
+          "h": 1
+        },
+        "placement": "ground",
+        "collision_box": [
+          [
+            -0.1,
+            -0.1
+          ],
+          [
+            0.1,
+            0.1
+          ]
+        ],
+        "selection_box": [
+          [
+            -0.5,
+            -0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "items": [
+          "pipe"
+        ],
+        "collision_mask": {
+          "layers": {
+            "item": true,
+            "meltable": true,
+            "object": true,
+            "water_tile": true,
+            "is_lower_object": true,
+            "vehicle": true,
+            "space_tile": true
+          }
+        },
+        "fluid_boxes": [
+          {
+            "volume": 100,
+            "pipe_connections": [
+              {
+                "direction": 0,
+                "position": [
+                  0,
+                  0
+                ],
+                "hide_connection_info": true
+              },
+              {
+                "direction": 4,
+                "position": [
+                  0,
+                  0
+                ],
+                "hide_connection_info": true
+              },
+              {
+                "direction": 8,
+                "position": [
+                  0,
+                  0
+                ],
+                "hide_connection_info": true
+              },
+              {
+                "direction": 12,
+                "position": [
+                  0,
+                  0
+                ],
+                "hide_connection_info": true
+              }
+            ]
+          }
+        ]
+      },
+      "pipe-to-ground": {
+        "category": "pipe-to-ground",
+        "role": "underground_pipe",
+        "size": {
+          "w": 1,
+          "h": 1
+        },
+        "placement": "ground",
+        "collision_box": [
+          [
+            -0.29,
+            -0.29
+          ],
+          [
+            0.29,
+            0.2
+          ]
+        ],
+        "selection_box": [
+          [
+            -0.5,
+            -0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "items": [
+          "pipe-to-ground"
+        ],
+        "collision_mask": {
+          "layers": {
+            "item": true,
+            "meltable": true,
+            "floor": true,
+            "car": true,
+            "water_tile": true,
+            "transport_belt": true,
+            "is_lower_object": true,
+            "vehicle": true,
+            "space_tile": true
+          }
+        },
+        "fluid_boxes": [
+          {
+            "volume": 100,
+            "pipe_connections": [
+              {
+                "direction": 0,
+                "position": [
+                  0,
+                  0
+                ],
+                "hide_connection_info": true
+              },
+              {
+                "connection_type": "underground",
+                "direction": 8,
+                "position": [
+                  0,
+                  0
+                ],
+                "max_underground_distance": 10,
+                "hide_connection_info": true
+              }
+            ]
+          }
+        ]
+      },
+      "pump": {
+        "category": "pump",
+        "role": "pump",
+        "size": {
+          "w": 1,
+          "h": 2
+        },
+        "placement": "any",
+        "collision_box": [
+          [
+            -0.29,
+            -0.8
+          ],
+          [
+            0.29,
+            0.8
+          ]
+        ],
+        "selection_box": [
+          [
+            -0.5,
+            -1
+          ],
+          [
+            0.5,
+            1
+          ]
+        ],
+        "items": [
+          "pump"
+        ],
+        "pumping_speed": 20,
+        "energy_usage": "29kW",
+        "fluid_boxes": [
+          {
+            "volume": 400,
+            "pipe_connections": [
+              {
+                "direction": 0,
+                "position": [
+                  0,
+                  -0.5
+                ],
+                "flow_direction": "output"
+              },
+              {
+                "direction": 8,
+                "position": [
+                  0,
+                  0.5
+                ],
+                "flow_direction": "input",
+                "hide_connection_info": true
+              }
+            ]
+          }
+        ]
+      },
+      "storage-tank": {
+        "category": "storage-tank",
+        "role": "tank",
+        "size": {
+          "w": 3,
+          "h": 3
+        },
+        "placement": "any",
+        "collision_box": [
+          [
+            -1.3,
+            -1.3
+          ],
+          [
+            1.3,
+            1.3
+          ]
+        ],
+        "selection_box": [
+          [
+            -1.5,
+            -1.5
+          ],
+          [
+            1.5,
+            1.5
+          ]
+        ],
+        "items": [
+          "storage-tank"
+        ],
+        "collision_mask": {
+          "layers": {
+            "item": true,
+            "meltable": true,
+            "object": true,
+            "player": true,
+            "water_tile": true,
+            "is_object": true,
+            "is_lower_object": true
+          }
+        },
+        "fluid_boxes": [
+          {
+            "volume": 25000,
+            "pipe_connections": [
+              {
+                "direction": 0,
+                "position": [
+                  -1,
+                  -1
+                ],
+                "hide_connection_info": true
+              },
+              {
+                "direction": 4,
+                "position": [
+                  1,
+                  1
+                ],
+                "hide_connection_info": true
+              },
+              {
+                "direction": 8,
+                "position": [
+                  1,
+                  1
+                ],
+                "hide_connection_info": true
+              },
+              {
+                "direction": 12,
+                "position": [
+                  -1,
+                  -1
+                ],
+                "hide_connection_info": true
+              }
+            ]
+          }
+        ]
+      },
+      "small-lamp": {
+        "category": "lamp",
+        "role": "lamp",
+        "size": {
+          "w": 1,
+          "h": 1
+        },
+        "placement": "any",
+        "collision_box": [
+          [
+            -0.15,
+            -0.15
+          ],
+          [
+            0.15,
+            0.15
+          ]
+        ],
+        "selection_box": [
+          [
+            -0.5,
+            -0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "items": [
+          "small-lamp"
+        ]
+      },
+      "medium-electric-pole": {
+        "category": "electric-pole",
+        "role": "pole",
+        "size": {
+          "w": 1,
+          "h": 1
+        },
+        "placement": "any",
+        "collision_box": [
+          [
+            -0.15,
+            -0.15
+          ],
+          [
+            0.15,
+            0.15
+          ]
+        ],
+        "selection_box": [
+          [
+            -0.5,
+            -0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ],
+        "items": [
+          "medium-electric-pole"
+        ],
+        "supply_distance": 3.5,
+        "wire_reach": 9
+      },
+      "refined-concrete": {
+        "category": "tile",
+        "role": "tile",
+        "size": {
+          "w": 1,
+          "h": 1
+        },
+        "items": [
+          "refined-concrete"
+        ],
+        "placement": "ground",
+        "place_as_tile": {
+          "result": "refined-concrete",
+          "condition_size": 1,
+          "condition": {
+            "layers": {
+              "water_tile": true,
+              "space_tile": true
+            }
+          }
+        },
+        "collision_mask": {
+          "layers": {
+            "ground_tile": true,
+            "static_tile": true,
+            "planet_tile": true
+          }
+        },
+        "walking_speed_modifier": 1.5
+      },
+      "fast-inserter": {
+        "category": "inserter",
+        "role": "inserter",
+        "size": {
+          "w": 1,
+          "h": 1
+        },
+        "placement": "any",
+        "collision_box": [
+          [
+            -0.15,
+            -0.15
+          ],
+          [
+            0.15,
+            0.15
+          ]
+        ],
+        "selection_box": [
+          [
+            -0.4,
+            -0.35
+          ],
+          [
+            0.4,
+            0.45
+          ]
+        ],
+        "items": [
+          "fast-inserter"
+        ],
+        "pickup_position": [
+          0,
+          -1
+        ],
+        "insert_position": [
+          0,
+          1.2
+        ],
+        "rotation_speed": 0.04,
+        "extension_speed": 0.1,
+        "filter_count": 5
+      }
+    },
+    "recipes": {
+      "se-scrap-hard-recycling": {
+        "ingredients": [
+          {
+            "name": "se-scrap",
+            "amount": 1
+          }
+        ],
+        "results": [
+          {
+            "name": "iron-ore",
+            "amount": 1,
+            "p": 0.1,
+            "ignoredByProd": 0,
+            "extra": 0
+          },
+          {
+            "name": "copper-ore",
+            "amount": 1,
+            "p": 0.1,
+            "ignoredByProd": 0,
+            "extra": 0
+          },
+          {
+            "name": "stone",
+            "amount": 1,
+            "p": 0.1,
+            "ignoredByProd": 0,
+            "extra": 0
+          },
+          {
+            "name": "heavy-oil",
+            "amount": 1,
+            "p": 0.1,
+            "ignoredByProd": 0,
+            "extra": 0
+          }
+        ],
+        "time": 1,
+        "main": null,
+        "categories": [
+          "hard-recycling"
+        ]
+      }
+    },
+    "items": {
+      "iron-ore": {
+        "type": "item",
+        "name": {
+          "ru": "Железная руда",
+          "en": "Iron ore"
+        },
+        "subgroup": "iron",
+        "order": "a[iron]-b[iron-ore]-a[iron-ore]",
+        "stack": 50,
+        "icon": "item/iron-ore",
+        "hidden": false
+      },
+      "se-scrap": {
+        "type": "item",
+        "name": {
+          "ru": "Мусор",
+          "en": "Scrap"
+        },
+        "subgroup": "recycling",
+        "order": "a[recycling]-a[scrap]-a[scrap]-01",
+        "stack": 50,
+        "icon": "item/se-scrap",
+        "hidden": false
+      },
+      "copper-ore": {
+        "type": "item",
+        "name": {
+          "ru": "Медная руда",
+          "en": "Copper ore"
+        },
+        "subgroup": "copper",
+        "order": "a[copper]-b[copper-ore]-a[copper-ore]",
+        "stack": 50,
+        "icon": "item/copper-ore",
+        "hidden": false
+      },
+      "stone": {
+        "type": "item",
+        "name": {
+          "ru": "Камень",
+          "en": "Stone"
+        },
+        "subgroup": "stone",
+        "order": "a[stone]-b[stone]-a[stone]",
+        "stack": 50,
+        "icon": "item/stone",
+        "hidden": false
+      },
+      "heavy-oil": {
+        "type": "fluid",
+        "name": {
+          "ru": "Мазут",
+          "en": "Heavy oil"
+        },
+        "subgroup": "oil",
+        "order": "a[oil]-e[heavy-oil]-a[heavy-oil]",
+        "icon": "fluid/heavy-oil",
+        "hidden": false,
+        "defaultTemperature": 25
+      },
+      "se-recycling-facility": {
+        "type": "item",
+        "name": {
+          "ru": "Центр переработки",
+          "en": "Recycling facility"
+        },
+        "subgroup": "mechanical",
+        "order": "z-a-recycling-facility",
+        "stack": 5,
+        "icon": "item/se-recycling-facility",
+        "hidden": false
+      },
+      "express-transport-belt": {
+        "type": "item",
+        "name": {
+          "ru": "Экспресс-конвейер",
+          "en": "Express transport belt"
+        },
+        "subgroup": "transport-belt",
+        "order": "a[transport-belt]-c[express-transport-belt]",
+        "stack": 100,
+        "icon": "item/express-transport-belt",
+        "hidden": false
+      },
+      "express-underground-belt": {
+        "type": "item",
+        "name": {
+          "ru": "Подземный экспресс-конвейер",
+          "en": "Express underground belt"
+        },
+        "subgroup": "underground-belt",
+        "order": "b[underground-belt]-c[express-underground-belt]",
+        "stack": 50,
+        "icon": "item/express-underground-belt",
+        "hidden": false
+      },
+      "express-splitter": {
+        "type": "item",
+        "name": {
+          "ru": "Экспресс-разделитель",
+          "en": "Express splitter"
+        },
+        "subgroup": "splitter",
+        "order": "c[splitter]-c[express-splitter]",
+        "stack": 50,
+        "icon": "item/express-splitter",
+        "hidden": false
+      },
+      "aai-express-loader": {
+        "type": "item",
+        "name": {
+          "ru": "Экспресс-погрузчик",
+          "en": "Express loader"
+        },
+        "subgroup": "loader",
+        "order": "d[loader]-a03[aai-express-loader]",
+        "stack": 50,
+        "icon": "item/aai-express-loader",
+        "hidden": false
+      },
+      "pipe": {
+        "type": "item",
+        "name": {
+          "ru": "Труба",
+          "en": "Pipe"
+        },
+        "subgroup": "pipe",
+        "order": "a[pipe]-a[pipe]",
+        "stack": 100,
+        "icon": "item/pipe",
+        "hidden": false
+      },
+      "pipe-to-ground": {
+        "type": "item",
+        "name": {
+          "ru": "Подземная труба",
+          "en": "Pipe to ground"
+        },
+        "subgroup": "pipe",
+        "order": "a[pipe]-b[pipe-to-ground]",
+        "stack": 50,
+        "icon": "item/pipe-to-ground",
+        "hidden": false
+      },
+      "pump": {
+        "type": "item",
+        "name": {
+          "ru": "Помпа",
+          "en": "Pump"
+        },
+        "subgroup": "pipe",
+        "order": "b[pipe]-c[pump]",
+        "stack": 50,
+        "icon": "item/pump",
+        "hidden": false
+      },
+      "storage-tank": {
+        "type": "item",
+        "name": {
+          "ru": "Резервуар",
+          "en": "Storage tank"
+        },
+        "subgroup": "pipe",
+        "order": "b[fluid]-a[storage-tank]",
+        "stack": 50,
+        "icon": "item/storage-tank",
+        "hidden": false
+      },
+      "small-lamp": {
+        "type": "item",
+        "name": {
+          "ru": "Фонарь",
+          "en": "Lamp"
+        },
+        "subgroup": "circuit-network",
+        "order": "a[light]-a[small-lamp]",
+        "stack": 50,
+        "icon": "item/small-lamp",
+        "hidden": false
+      },
+      "medium-electric-pole": {
+        "type": "item",
+        "name": {
+          "ru": "Средняя опора ЛЭП",
+          "en": "Medium electric pole"
+        },
+        "subgroup": "energy-pipe-distribution",
+        "order": "a[energy]-b[medium-electric-pole]",
+        "stack": 50,
+        "icon": "item/medium-electric-pole",
+        "hidden": false
+      },
+      "refined-concrete": {
+        "type": "item",
+        "name": {
+          "ru": "Железобетон",
+          "en": "Refined concrete"
+        },
+        "subgroup": "terrain",
+        "order": "b[concrete]-c[refined]",
+        "stack": 100,
+        "icon": "item/refined-concrete",
+        "hidden": false
+      },
+      "fast-inserter": {
+        "type": "item",
+        "name": {
+          "ru": "Быстрый манипулятор",
+          "en": "Fast inserter"
+        },
+        "subgroup": "inserter",
+        "order": "d[fast-inserter]",
+        "stack": 50,
+        "icon": "item/fast-inserter",
+        "hidden": false
+      }
+    },
+    "modules": {},
+    "used": {
+      "machines": [
+        "se-recycling-facility"
+      ],
+      "beacons": [],
+      "modules": [],
+      "belts": [
+        "express-transport-belt",
+        "express-underground-belt",
+        "express-splitter",
+        "aai-express-loader"
+      ],
+      "pipes": [
+        "pipe"
+      ],
+      "underground_pipes": [
+        "pipe-to-ground"
+      ],
+      "pumps": [
+        "pump"
+      ],
+      "tanks": [
+        "storage-tank"
+      ],
+      "lamps": [
+        "small-lamp"
+      ],
+      "poles": [
+        "medium-electric-pole"
+      ],
+      "tiles": [
+        "refined-concrete"
+      ],
+      "inserters": [
+        "fast-inserter"
+      ]
+    }
+  }
+}

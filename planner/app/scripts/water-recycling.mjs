@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { chromium } from 'playwright-core';
+const model = JSON.parse(readFileSync('public/model.json','utf8'));
+const plan = JSON.parse(readFileSync(process.argv[2] ?? '../Новый_план.json','utf8'));
+const browser = await chromium.launch({channel:'msedge'});
+try {
+ const ctx = await browser.newContext({viewport:{width:1600,height:1000}}), p = await ctx.newPage();p.setDefaultTimeout(10000);
+ const errors=[];p.on('pageerror',e=>errors.push(e.message));
+ await p.addInitScript(plan=>{if(localStorage.getItem('water.test'))return;localStorage.setItem('water.test','1');localStorage.setItem('se-planner.help.seen','1');localStorage.setItem('se-planner.plan.v1',JSON.stringify(plan));},plan);
+ await p.goto('http://127.0.0.1:5173');await p.locator('.header').waitFor();
+ const sub=p.locator('.target.sub').filter({hasText:model.items['se-biological-catalogue-1'].name.ru}).first();await sub.locator('.target-name').click();
+ const source=p.locator('.row-card:has(.row-recipe > [data-icon="item/se-biochemical-data"])');
+ await source.locator('.chip.out:has([data-icon="fluid/se-contaminated-space-water"])').click();
+ await p.locator('.modal .recipe-opt').filter({hasText:model.recipes['se-space-water-decontamination'].name.ru}).first().click();
+ const saved=()=>p.evaluate(()=>{const x=JSON.parse(localStorage.getItem('se-planner.project.v1'));return x.packs.find(pk=>pk.id===x.active).plan;});
+ const inserted=(await saved()).rows.find(r=>r.recipe==='se-space-water-decontamination');
+ assert.equal(inserted.owner,plan.targets.find(t=>t.item==='se-biological-catalogue-1').id);
+ assert.equal(inserted.consume,'se-contaminated-space-water');
+ const card=p.locator('.row-card').filter({has:p.locator('.row-recipe > [data-icon="fluid/se-space-water"]')});
+ await card.waitFor();assert.ok(!/unused/.test(await card.getAttribute('class')));assert.ok(!/Строка не используется/.test(await card.innerText()));
+ await card.getByRole('button',{name:'Настройки строки',exact:true}).click();
+ await card.getByRole('button',{name:'Снять обязательную переработку'}).click();
+ await p.waitForFunction(()=>[...document.querySelectorAll('.row-card')].some(e=>e.classList.contains('unused')&&e.querySelector('[data-icon="fluid/se-space-water"]')));
+ await p.locator('.plan-name').focus();await p.locator('.plan-name').blur();await p.keyboard.press('Control+z');
+ assert.equal((await saved()).rows.find(r=>r.recipe==='se-space-water-decontamination').consume,'se-contaminated-space-water');
+ await p.reload();await p.locator('.header').waitFor();assert.equal((await saved()).rows.find(r=>r.recipe==='se-space-water-decontamination').consume,'se-contaminated-space-water');
+ assert.deepEqual(errors,[]);
+ console.log('✓ Пользовательский план: очистка космической воды работает в подцели; правило снимается, отменяется и сохраняется');
+} finally {await browser.close();}
