@@ -21,6 +21,7 @@ with sync_playwright() as pw:
     page.goto(url + "?engine=2")
     get("#rulesButton").click()
     get('[aria-controls="scenarioPanel"]').click()
+    get('#ruleGroups [data-step="4"] summary').click()
     get('#ruleGroups [value="port-access"]').uncheck()
     expect(get('#ruleGroups [value="remote-junctions"]')).to_be_checked()
     expect(get('#ruleGroups [value="grid-junctions"]')).to_be_checked()

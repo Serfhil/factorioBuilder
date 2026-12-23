@@ -30,6 +30,68 @@ def verify(browser, engine):
     def order():
         return get("#priorityList li").evaluate_all("rows => rows.map(row => row.dataset.key)")
 
+    open_panel("scenario")
+    tip = get("#scenarioTip")
+    assert page.evaluate("""() => Object.entries(factoryScenarios).every(([step,methods]) =>
+      methods.every(m=>scenarioHint(step,m.id).length>30))""")
+    expect(get("#ruleGroups label:not([data-scenario-hint])")).to_have_count(0)
+    expect(get("#scenarioFields option:not([data-scenario-hint])")).to_have_count(0)
+    sections = get("#ruleGroups details")
+    expect(sections).to_have_count(5)
+    for index, section in enumerate(sections.all()):
+        summary = section.locator("summary")
+        summary.click()
+        options = section.locator("input")
+        total = options.count()
+        expect(summary.locator(".ruleCount")).to_have_text(f"{total} из {total}")
+        expect(options.last).to_be_in_viewport()
+        label = section.locator("label").first
+        label.hover()
+        expect(tip).to_be_visible()
+        expect(tip).to_have_text(label.get_attribute("data-scenario-hint"))
+        expect(tip).to_be_in_viewport()
+        summary.hover()
+        expect(tip).to_be_hidden()
+        groups = section.evaluate("""el => [...el.querySelectorAll("fieldset")].map(group =>
+          [group.querySelector("legend").textContent,
+           [...group.querySelectorAll("input[value]")].map(i=>i.value).filter(id=>!["network","alternating"].includes(id))]
+        ).filter(([,ids])=>ids.length)""")
+        assert all(title and title != "Другие способы" for title, _ in groups)
+        select = get("#scenarioFields select").nth(index)
+        assert select.evaluate("""el => [...el.querySelectorAll("optgroup")].map(g =>
+          [g.label,[...g.children].map(o=>o.value)])""") == groups
+        assert select.evaluate("""el => [...el.options].map(o=>o.value)""") == [
+            "", "base", *(item for _, items in groups for item in items)]
+        summary.click()
+    expect(get("#ruleGroups .automaticOnly")).to_have_count(2)
+    get('#ruleGroups [data-step="3"] summary').click()
+    get('#ruleGroups [value="corridor"]').uncheck()
+    expect(get('#ruleGroups [data-step="3"] .ruleCount')).to_have_text("6 из 7")
+    expect(get('#ruleGroups [data-step="5"] .ruleCount')).to_have_text("2 из 3")
+    expect(get('#scenarioFields option[value="corridor-power"]')).to_have_count(0)
+    get('#ruleGroups [data-step="5"] summary').click()
+    get('#ruleGroups label:has([value="corridor-power"])').hover()
+    expect(tip).to_contain_text("Сначала включите")
+    get("#rulesReset").click()
+    expect(get('#ruleGroups [data-step="5"] .ruleCount')).to_have_text("3 из 3")
+    expect(get('#scenarioFields option[value="corridor-power"]')).to_have_count(1)
+    get('[aria-controls="searchPanel"]').click()
+    route = get("#scenarioFields select").nth(3)
+    method = "global-routing" if engine == 2 else "channels"
+    option = route.locator(f'option[value="{method}"]')
+    hint = option.get_attribute("data-scenario-hint")
+    if page.evaluate("CSS.supports('appearance','base-select')"):
+        route.click()
+        option.hover()
+        expect(tip).to_be_visible()
+        expect(tip).to_have_text(hint)
+        option.click()
+    else:
+        route.select_option(method)
+    expect(route).to_have_value(method)
+    expect(route).to_have_attribute("aria-description", hint)
+    get("#rulesCancel").click()
+
     open_panel("priority")
     default = order()
     assert len(default) == engine + 4
@@ -63,6 +125,13 @@ def verify(browser, engine):
     get("#rulesApply").click()
     expect(get("#assemblyWork")).to_be_hidden(timeout=90000)
     expect(get("#export")).to_be_enabled()
+    applied = get("#appliedScenarioList dd[data-scenario-hint]")
+    assert applied.count() >= 4
+    get("#sceneDetails summary").first.click()
+    applied.first.hover()
+    expect(tip).to_be_visible()
+    expect(tip).to_have_text(applied.first.get_attribute("data-scenario-hint"))
+    get("#sceneDetails summary").first.click()
     saved = project()
     assert saved["settings"]["policy"]["priorities"] == custom
     assert saved["settings"]["scenarioLimit"] == "4"

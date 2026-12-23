@@ -8,6 +8,15 @@ test("Схемы 45/с с маяками · четыре прямые ленты
   const input=require("../../Чертежи/test-fixtures/advanced-circuit-build.json");
   const plan=core.parsePlan(input,{eda:true});
   const {accepted}=core.createScenarioSearch(plan).run({limit:8,perScenario:2});
+  const global=accepted.find(r=>r.choices[3].id==="global-routing");
+  assert.ok(global,"Граф должен сохранить рабочую альтернативу прямым лентам");
+  const stats=global.stages[3].edaRouting;
+  assert.ok(stats.repairs>0 && stats.guided>0 && stats.cuts.length>0);
+  assert.ok(global.metrics.area<9880);
+  assert.equal(core.validateFinalScene(global.scene,plan).length,0);
+  assert.equal(core.verifyExportScene(global.scene,plan).length,0);
+  const total=global.scene.routes.filter(r=>!r.to && r.name==="advanced-circuit").reduce((s,r)=>s+r.rate,0);
+  assert.ok(Math.abs(total-45)<1e-8);
   const links=r=>r.scene.routes.filter(e=>e.name==="electronic-circuit");
   const result=accepted.find(r=>r.choices[2].id==="align-rows" && links(r).length===4 &&
     links(r).every(e=>e.fromPort.x===e.toPort.x && e.path.every(([x])=>x===e.fromPort.x)));

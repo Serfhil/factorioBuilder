@@ -170,6 +170,7 @@ function traceRoute(edge,limits,context) {
   const open=new Map(),blocked=new Map();
   function clear(x,y,face) {
     if (x<limits.left || x>limits.right || y<limits.top || y>limits.bottom) return false;
+    if (context.corridor && !context.corridor(x,y)) return false;
     if (fluid) return available(x,y,face);
     const k=tileId(x,y);
     if (!open.has(k)) open.set(k,available(x,y));
@@ -184,6 +185,10 @@ function traceRoute(edge,limits,context) {
     return blocked.get(k);
   }
   function available(x,y,face) {
+    if (context.blockers) {
+      const owner=context.owners.get(tiles.get(routeKey(x,y)));
+      if (owner) context.blockers.set(owner,(context.blockers.get(owner)||0)+1);
+    }
     if (!free(x,y) || x<limits.left || x>limits.right || y<limits.top || y>limits.bottom) return false;
     if (context.access) {
       const owner=context.access.get(routeKey(x,y));
@@ -245,6 +250,7 @@ function traceRoute(edge,limits,context) {
         if (span>1 && (d!==n.dir || n.locked || !underground)) break;
         const x=n.x+span*dx,y=n.y+span*dy;
         if (x<limits.left || x>limits.right || y<limits.top || y>limits.bottom) break;
+        if (context.corridor && !context.corridor(x,y)) break;
         if (span>1 && (occupied(x,y,!!dx) ||
             span===2 && (occupied(n.x+dx,n.y+dy,!!dx) || occupied(n.x,n.y,!!dx)))) break;
         if (!clear(x,y,local && span>1?d:undefined)) continue;
@@ -425,6 +431,7 @@ function routePackedOnce(plan,layout,alternate,channels,negotiation,inputs) {
           x+=dx;y+=dy;
         }
         if (branch===undefined) {
+          if (negotiation?.global) negotiation.obstacle={x,y};
           const conflict=new FactoryRouteConflict("Нет места для разветвления: "+p.name+" ("+x+", "+y+")",[p.block]);
           // При плотно стоящих портах виджета три параллельные полосы
           // зарезервированы самим блоком. Перенос всего блока их не освободит.
@@ -597,6 +604,19 @@ function routePackedOnce(plan,layout,alternate,channels,negotiation,inputs) {
       if (context.approaches) for (const p of [edge.start,edge.finish])
         context.approaches.delete(routeKey(p.x,p.y));
     }
+  } else if (negotiation?.global) {
+    // Снимаем только сущности, добавленные для выбранных трасс. Индексы
+    // восстанавливаем из оставшихся объектов, включая подземки блоков.
+    context.removeRoutes=removed=>{
+      let count=0;
+      tiles.clear();tunnels.clear();
+      for (const entity of entities) {
+        if (removed.has(context.owners.get(entity))) continue;
+        entities[count++]=entity;index(entity);
+      }
+      entities.length=count;
+    };
+    routeGlobalBelts(queue,negotiation,context,routeBounds);
   } else if (negotiation?.channel) routeEdaChannel(queue,negotiation.channel,context);
   else if (negotiation) negotiateOrder(queue,groups,negotiation,context,routeBounds);
   else for (const e of queue) traceRoute(e,routeBounds,context);

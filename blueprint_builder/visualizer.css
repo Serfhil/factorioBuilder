@@ -263,7 +263,50 @@ dialog h2 .icon { color: var(--amber); width: 22px; height: 22px; }
 #settingsContent input[type=number] { width: 9ch; }
 #settingsContent input[type=checkbox] { margin: 0; width: 17px; height: 17px; flex: none; cursor: pointer; }
 #settingsContent label:has(:disabled) { color: var(--muted); }
+#ruleGroups { margin-bottom: 16px; }
+#ruleGroups details { border: 1px solid var(--edge); padding: 0; overflow: hidden; }
+#ruleGroups summary { padding: 12px 14px; gap: 10px; }
+#ruleGroups summary:focus-visible { outline-offset: -3px; }
+#ruleGroups summary::after { margin-left: 4px; }
+#ruleGroups summary:hover { background: var(--hover); }
+#ruleGroups .stepNumber { color: var(--amber-text); font-variant-numeric: tabular-nums; }
+#ruleGroups .ruleCount { margin-left: auto; color: var(--quiet); font-size: 13px; white-space: nowrap; }
+#ruleGroups .ruleCount.partial { color: var(--amber-text); }
+#ruleGroups details[open] { background: #202329; }
+#ruleGroups details[open] summary { background: var(--surface); border-bottom: 1px solid var(--edge); }
+#ruleGroups fieldset { border: 0; margin: 12px 16px; padding: 3px 0 0; background: transparent; }
+#ruleGroups legend { padding: 0; font-size: 13px; }
+#ruleGroups label { cursor: pointer; }
+#ruleGroups .automaticOnly { margin-left: auto; color: var(--muted); font-size: 12px; white-space: nowrap; }
+#ruleGroups small { display: block; margin-left: 27px; }
 #scenarioFields select { width: 68%; }
+#scenarioTip {
+  position: fixed; inset: auto; z-index: 20; margin: 0; pointer-events: none;
+  width: max-content; max-width: min(320px, 100vw - 20px); padding: 10px 13px;
+  background: #191c20; color: var(--text); border: 1px solid #68523a;
+  border-left: 3px solid var(--amber); border-radius: var(--radius);
+  box-shadow: 0 5px 18px #0007; font: 14px/1.5 "Segoe UI", system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+#ruleGroups label:hover, #appliedScenarioList [data-scenario-hint]:hover, #failedList [data-scenario-hint]:hover {
+  color: var(--amber-text);
+}
+#ruleGroups input:disabled { pointer-events: none; }
+@supports (appearance: base-select) {
+  #scenarioFields select, #scenarioFields select::picker(select) { appearance: base-select; }
+  #scenarioFields select::picker(select) {
+    background: var(--panel); color: var(--text); border: 1px solid var(--edge);
+    border-radius: var(--radius); padding: 4px; max-height: 65dvh; max-width: calc(100vw - 20px);
+    box-shadow: 0 6px 20px #0007; overflow: auto;
+  }
+  #scenarioFields optgroup { color: var(--amber-text); font-size: 13px; padding: 4px 0; }
+  #scenarioFields option {
+    padding: 7px 9px; color: var(--text); font-size: 14px; font-weight: 400;
+    border-radius: 5px; white-space: normal;
+  }
+  #scenarioFields option:checked { background: var(--selected); }
+  #scenarioFields option:hover, #scenarioFields option:focus { background: var(--hover); }
+}
 #priorityList { margin: 16px 0; padding: 0; counter-reset: rank; }
 #priorityList li {
   display: flex; align-items: center; gap: 6px; margin: 6px 0; padding: 7px 10px;

@@ -147,8 +147,8 @@ function createScenarioSearch(plan,registry=factoryScenarios) {
           // В большой сети один недоступный порт может израсходовать всё
           // время обходом пустого периметра. Счётчик общий для попыток
           // одной ветви, не зависит от скорости компьютера.
-          if (plan.eda && step===4 && planning.blocks.length>8)
-            branchPlan.routingBudget={remaining:10000*perScenario};
+          if (plan.eda && step===4 && (planning.blocks.length>8 || id==="global-routing"))
+            branchPlan.routingBudget={remaining:(planning.blocks.length>8?10000:25000)*perScenario};
         }
         branchPlan.equipment=key=>copyScenarioData(plan.equipment(key));
         const context={plan:branchPlan,previous:copyScenarioData(parent.stages.at(-1)),
@@ -266,10 +266,11 @@ function createScenarioSearch(plan,registry=factoryScenarios) {
     // У нескольких широких групп под маяками плотнейший блок может
     // перекрыть все места разделителей. Сохраняем одну ветвь с проходами
     // до трассировки, даже если её площадь проиграла при отборе на шаге 2.
+    const wideMethod=required[4] || "port-access";
     const wide=plan.eda && planning?.blocks.length>1 && !required[2] &&
       planning.blocks.some(b=>b.beacon && b.rows>=4 && b.rows%2===0) &&
-      (!required[4] || required[4]==="port-access") &&
-      ["beacon-gap","network","port-access"].every((id,i)=>active[i+2].some(s=>s.id===id));
+      ["port-access","global-routing"].includes(wideMethod) &&
+      ["beacon-gap","network",wideMethod].every((id,i)=>active[i+2].some(s=>s.id===id));
     let spacious,spacedBlocks;
     // Сначала проходим один путь до конца. Общий поиск использует те же кэшированные этапы.
     if ((onLayout || wide) && compatible && complete) {
@@ -283,7 +284,7 @@ function createScenarioSearch(plan,registry=factoryScenarios) {
         const options=planning && !required[step]?strategiesFor(planning,step,active[step]):null;
         const shortcut=recirculation && (step===3 || step===4) &&
           options?.find(s=>s.id===(step===3?"base":"negotiate"));
-        const passage=wide && active[step].find(s=>s.id===({2:"beacon-gap",3:"network",4:"port-access"})[step]);
+        const passage=wide && active[step].find(s=>s.id===({2:"beacon-gap",3:"network",4:wideMethod})[step]);
         const scenario=passage || shortcut || (options?options[0]:active[step].find(s=>s.id===(required[step] || preferred)));
         if (!scenario) break;
         const [entry]=candidates(parent,scenario,makeChoice(step,scenario),perScenario,1,planning);
@@ -321,7 +322,7 @@ function createScenarioSearch(plan,registry=factoryScenarios) {
       const extraLimit=Math.min(limit,perScenario);
       function* schedule() {
         if (step===4 && spacious)
-          yield {parent:spacious,scenario:scenarios.find(s=>s.id==="port-access"),variants:1};
+          yield {parent:spacious,scenario:scenarios.find(s=>s.id===wideMethod),variants:1};
         if (planning && step===3) {
           yield* networkPlacements(parents.filter(p=>!shared(p)),strategies,limit,perScenario);
           if (extra) yield* networkPlacements(parents.filter(shared),strategies,extraLimit,1);
@@ -342,9 +343,13 @@ function createScenarioSearch(plan,registry=factoryScenarios) {
             // Успешная обычная компоновка не должна отменять проверку
             // проходов у совмещённых рядов. Сохраняем оси при перепаковке.
             for (const parent of parents.filter(p=>p.scene.packingOptions?.alignRows)) {
+              if (solved.has(parent)) continue;
               for (const scenario of scenarios.filter(s=>s.recovery)) {
-                if (solved.has(parent)) break;
+                const before=next.length;
                 yield {parent,scenario,variants:1};
+                // Геометрия графа ещё не проверена с опорами. Сохраняем
+                // прежний способ разводки до итогового сравнения вариантов.
+                if (next.length>before && scenario.id!=="global-routing") break;
               }
             }
           }

@@ -161,6 +161,10 @@ const factoryScenarios={
       previousStage:value=>workingStages.get(value),
       build:({plan,previous})=>flexibleFactoryRoutes(plan,previous)},
     {id:"base",title:"Базовая трассировка",build:({plan,previous})=>[routeFactory(plan,previous)]},
+    {id:"global-routing",title:"Граф каналов и расширение проходов",edaOnly:true,recovery:true,
+      applies:({previous})=>previous.blocks.length>1 && !previous.packingOptions?.direct &&
+        !previous.backbone && !previous.reservations?.length && previous.ports.some(p=>!p.fluid),
+      build:args=>globalFactoryRoutes(args),previousStage:value=>workingStages.get(value),parametersFor:s=>s.edaRouting},
     ...[
       {id:"port-access",title:"Подбор развилок у портов"},
       {id:"remote-junctions",title:"Выносные развилки в проходах",remote:true},

@@ -71,7 +71,7 @@ function* edaCellCombinations(plan,network,limit) {
 // Сравниваем два кратчайших коридора для каждого внутреннего потока.
 // Временная перегрузка допустима только при оценке размещения. Подземный
 // обход возможен не везде, поэтому занятый тайл — штраф, не запрет.
-function edaCongestion(layout) {
+function edaCongestion(layout,useGraph=true) {
   const tiles=indexTiles(layout.entities);
   const ports=layout.ports.map((p,i)=>({...p,line:layout.lines[i],remaining:layout.lines[i].rate,
     edges:[],level:layout.blocks.find(b=>b.id===p.block).level}));
@@ -103,7 +103,22 @@ function edaCongestion(layout) {
     penalty+=best.cost;
     for (const id of [from.block,to.block]) conflicts.set(id,(conflicts.get(id)||0)+best.cost);
   }
-  return {penalty,wire,score:layout.width*layout.height+wire+penalty*3,conflicts};
+  // До расстановки развилок учитываем только межблочные ленты.
+  // Непроходимость на грубой сетке не исключает допустимую геометрию.
+  let overflow=0,unrouted=0;
+  if (useGraph && layout.blocks.length>1) {
+    const point=p=>{const [x,y]=access(p);return {x,y}};
+    const requests=edges.filter(e=>!e.fluid && e.from.block!==e.to.block)
+      .map(e=>({start:point(e.from),finish:point(e.to)}));
+    if (requests.length) {
+      const b=blockBounds(layout.entities);
+      const graph=channelGuides(layout,requests,
+        {left:b.left-3,right:b.right+3,top:b.top-3,bottom:b.bottom+3},3);
+      overflow=graph.overflow;unrouted=graph.unrouted;
+      penalty+=4*overflow+3*unrouted;
+    }
+  }
+  return {penalty,wire,overflow,unrouted,score:layout.width*layout.height+wire+penalty*3,conflicts};
 }
 
 function* edaPlacements({plan,previous,network,limit}) {
@@ -114,7 +129,7 @@ function* edaPlacements({plan,previous,network,limit}) {
     try {
       const layout=buildFactoryLayout(plan,choices,{...options,turn,recipe});
       if (layout.errors.length) return;
-      const estimate=edaCongestion(workingLayout(layout,plan));
+      const estimate=edaCongestion(workingLayout(layout,plan),scenarioEnabled(plan,"global-routing"));
       trials.push({layout,estimate});
     } catch (e) {
       if (!/поворот|покрытием маяками|связност/.test(e.message)) throw e;
@@ -128,7 +143,8 @@ function* edaPlacements({plan,previous,network,limit}) {
     for (const turn of [90,270,180]) trial(turn,id);
   trials.sort((a,b)=>a.estimate.score-b.estimate.score);
   for (const {layout,estimate} of trials) {
-    layout.edaEstimate={congestion:estimate.penalty,distance:estimate.wire};
+    layout.edaEstimate={congestion:estimate.penalty,distance:estimate.wire,
+      overflow:estimate.overflow,unrouted:estimate.unrouted};
     yield layout;
   }
 }

@@ -185,17 +185,19 @@ function scenarioLabel(choice) {
       " ("+m.x+", "+m.y+")"+(m.turn?" с поворотом на "+m.turn+"°":"")).join("");
 }
 
-function scenarioDescription(run) {
-  return run.choices.map(c=>c.step+" · "+scenarioLabel(c)).join(" → ");
+function describeChoice(node,choice) {
+  const hint=scenarioHint(choice.step,choice.id,scenarioTitle(choice.step,choice,plan)!==choice.title);
+  describeScenario(node,hint+(choice.parameters?.compactBlocks?" "+scenarioHelp.compactBlocks:""));
 }
 
 function renderAppliedScenarios(choices,removed=[],network,blocks) {
   const list=byId("appliedScenarioList");
   list.replaceChildren();
   byId("appliedScenarios").hidden=!choices.length;
-  function append(title,label) {
+  function append(title,label,choice) {
     const step=document.createElement("dt"),scenario=document.createElement("dd");
     step.textContent=title;scenario.textContent=label;
+    if (choice) describeChoice(scenario,choice);
     list.append(step,scenario);
   }
   if (Array.isArray(network?.resources) && Array.isArray(network.blocks)) {
@@ -223,7 +225,7 @@ function renderAppliedScenarios(choices,removed=[],network,blocks) {
       }
     }
   }
-  for (const choice of choices) append(choice.step+" · "+stageTitles[choice.step-1],scenarioLabel(choice));
+  for (const choice of choices) append(choice.step+" · "+stageTitles[choice.step-1],scenarioLabel(choice),choice);
   if (removed.length) append("Уплотнение","Сокращено полос: "+removed.length);
 }
 
@@ -362,7 +364,15 @@ function setAssemblyResult(result) {
   byId("failedSummary").textContent="Отклонённые варианты ("+rejected.length+")";
   byId("failedList").replaceChildren(...rejected.map(r=>{
     const li=document.createElement("li");
-    li.textContent=(r===baseline?"Базовый прогон · ":"")+scenarioDescription(r)+" · "+r.errors.join(" · ");
+    if (r===baseline) li.append("Базовый прогон · ");
+    for (const [index,choice] of r.choices.entries()) {
+      if (index) li.append(" → ");
+      const label=document.createElement("span");
+      label.textContent=choice.step+" · "+scenarioLabel(choice);
+      describeChoice(label,choice);
+      li.append(label);
+    }
+    li.append(" · "+r.errors.join(" · "));
     return li;
   }));
 }

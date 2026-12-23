@@ -39,6 +39,7 @@ const coreFiles=[
   "core/eda/edaCycleRow.js",
   "core/eda/edaHighRate.js",
   "core/eda/edaRouting.js",
+  "core/eda/globalRouting.js",
   "core/eda/edaTerminals.js",
   "core/layout/doubleMix.js",
   "core/layout/compactBlock.js",
